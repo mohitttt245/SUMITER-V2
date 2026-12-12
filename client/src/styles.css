@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #0b1930;
+  --color-brand: #0d9488;
+  --color-action: #0f766e;
+  --color-canvas: #f8fafc;
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+  --shadow-panel: 0 4px 14px #0b193006, 0 1px 3px #0b193006;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-navy antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid #0284c7;
+    outline-offset: 3px;
+  }
+  button:enabled,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: wait;
+  }
+  dialog {
+    margin: auto;
+  }
+  dialog::backdrop {
+    background: rgb(11 25 48 / 0.55);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .action {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 min-h-11 text-sm font-semibold transition-colors disabled:opacity-80;
+  }
+  .nav-item {
+    @apply flex min-h-12 items-center gap-2 rounded-lg px-3 text-sm font-medium hover:bg-slate-100 aria-[current=page]:bg-teal-50 aria-[current=page]:text-action;
+  }
+}

@@ -1,0 +1,11 @@
+**/dist
+**/coverage
+docs/references
+package-lock.json
+**/.env*
+**/private
+**/generated
+**/exports
+**/uploads
+**/secrets
+**/credentials*.json
