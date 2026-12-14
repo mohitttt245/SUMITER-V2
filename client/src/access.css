@@ -1,0 +1,485 @@
+/* Small screens */
+.access-page,
+.portal {
+  color: var(--color-navy);
+  background: #f3f7fa;
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+}
+.access-page {
+  display: flex;
+  flex-direction: column;
+}
+.access-page > header,
+.portal > header {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: white;
+  border-bottom: 1px solid #e0e7ec;
+}
+.access-page > header > a:last-child,
+.portal .out {
+  font-size: 0.85rem;
+  color: #43556a;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.access-page > footer {
+  color: #53657b;
+  text-align: center;
+  padding: 22px;
+  font-size: 0.8rem;
+}
+.access-card {
+  width: calc(100% - 24px);
+  max-width: 540px;
+  background: white;
+  margin: auto;
+  box-shadow: 0 12px 48px #1124420d;
+  border: 1px solid #dde7ec;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.access-page > header {
+  margin-bottom: 26px;
+}
+.access-art {
+  padding: 18px 22px;
+  background: linear-gradient(145deg, #0b1930, #103753);
+  color: #b8f9f0;
+}
+.access-art img,
+.access-caption {
+  display: none;
+}
+.access-body {
+  padding: 26px 20px;
+}
+.access-body h1,
+.portal h1 {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+}
+.lead {
+  margin: 9px 0 26px;
+  font-size: 0.95rem;
+  color: #506177;
+  line-height: 1.6;
+}
+.access-body a:not(.primary),
+.access-foot button,
+.access-form a,
+.portal main a:not(.panel, .primary) {
+  font-weight: 650;
+  color: var(--color-action);
+  font-size: 0.9rem;
+}
+.access-form,
+.form-grid {
+  display: grid;
+  gap: 17px;
+  min-width: 0;
+}
+.access-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.access-field label,
+.check {
+  font-weight: 600;
+  font-size: 0.89rem;
+}
+.access-field input,
+.access-field select {
+  background: white;
+  border: 1px solid #aebdca;
+  border-radius: 9px;
+  padding: 10px 12px;
+  min-height: 48px;
+  width: 100%;
+  font-size: 1rem;
+  min-width: 0;
+}
+.access-field input:focus,
+.access-field select:focus {
+  border-color: var(--color-action);
+  outline: 3px solid #0c948821;
+}
+.access-field input:has(+ .peek) {
+  padding-right: 48px;
+}
+.access-field small,
+.record small {
+  color: #54657a;
+  font-weight: 400;
+  display: block;
+  font-size: 0.82rem;
+}
+.peek {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 46px;
+  color: #53687e;
+}
+.primary,
+.secondary {
+  border-radius: 9px;
+  min-height: 46px;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 650;
+  font-size: 0.94rem;
+  transition: background 0.15s;
+}
+.primary {
+  background: var(--color-action);
+  color: white;
+  width: 100%;
+}
+.primary:hover {
+  background: #115e59;
+}
+.primary:disabled {
+  opacity: 0.6;
+}
+.secondary {
+  border: 1px solid #bccbd5;
+  background: #fff;
+  color: var(--color-action);
+}
+.access-foot {
+  padding-top: 16px;
+  margin-top: 24px;
+  border-top: 1px solid #e6edf2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.89rem;
+  color: #495b70;
+}
+.access-foot a,
+.access-foot button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.access-field .otp {
+  font-size: 1.4rem;
+  text-align: center;
+  font-weight: 650;
+  letter-spacing: 0.35em;
+  font-variant-numeric: tabular-nums;
+}
+.backup {
+  font-size: 0.82rem;
+  line-height: 1.9;
+  font-family: monospace;
+  user-select: all;
+  margin-bottom: 20px;
+}
+.notice {
+  border-radius: 10px;
+  background: #e4f6f2;
+  color: #115e59;
+  padding: 14px;
+  font-size: 0.9rem;
+}
+.notice.bad {
+  background: #fff1f0;
+  color: #962925;
+}
+.portal > header nav {
+  position: fixed;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: white;
+  padding: 6px 3px max(6px, env(safe-area-inset-bottom));
+  box-shadow: 0 -1px 4px #0b19300f;
+}
+.portal nav a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-direction: column;
+  padding: 8px 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9px;
+  color: #445870;
+}
+.portal nav a.active {
+  background: #e3f5f2;
+  color: #096968;
+}
+.portal main {
+  width: min(100%, 960px);
+  margin: 0 auto;
+  min-width: 0;
+  padding: 18px 14px 110px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+.identity p,
+.facts dt {
+  font-size: 0.85rem;
+  color: #506177;
+}
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  background: #d6eeeb;
+  color: #0c615d;
+  font-weight: 700;
+}
+.portal h1 {
+  margin-bottom: 20px;
+}
+.portal h2 {
+  font-size: 1.18rem;
+  font-weight: 680;
+  margin: 22px 0 12px;
+}
+.portal main > .notice,
+.portal .panel,
+.filters {
+  margin-bottom: 16px;
+}
+.portal .panel {
+  background: white;
+  border-radius: 15px;
+  box-shadow: var(--shadow-panel);
+  border: 1px solid #dce5ed;
+  padding: 18px;
+}
+.portal .panel h2:first-child {
+  margin-top: 0;
+}
+.portal .quick,
+.portal summary,
+.check,
+.record {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 46px;
+}
+.portal .quick svg,
+.portal summary,
+.portal .decision {
+  color: var(--color-action);
+}
+.quick span,
+.record span:not(.avatar, .tag) {
+  flex: 1;
+}
+.record {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.record .tag {
+  background: #eaf1f7;
+  color: #375272;
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+.portal summary {
+  list-style: none;
+  justify-content: space-between;
+}
+.portal summary:after {
+  content: '+';
+  font-size: 1.3rem;
+}
+.portal details[open] > summary:after {
+  content: '−';
+}
+.portal details[open] .access-form {
+  border-top: 1px solid #dde7ec;
+  padding: 15px 0;
+  color: #0b1930;
+}
+.check {
+  gap: 12px;
+  min-height: 28px;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-action);
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(70px, 30%) 1fr;
+  gap: 12px;
+  padding-block: 8px;
+}
+.facts dd {
+  font-weight: 550;
+}
+.filters {
+  padding-block: 12px;
+}
+@media (min-width: 640px) {
+  .access-body {
+    padding: 40px;
+  }
+  .access-card.wide {
+    max-width: 760px;
+  }
+  .form-grid,
+  .portal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+  .portal main {
+    padding: 32px 26px 90px;
+  }
+  .portal .panel {
+    padding: 24px;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+  }
+  .portal .primary {
+    width: auto;
+    justify-self: start;
+  }
+  .access-page > header,
+  .portal > header {
+    padding: 1rem 4%;
+  }
+}
+@media (min-width: 768px) {
+  .portal > header nav {
+    position: static;
+    padding: 0;
+    box-shadow: none;
+    gap: 4px;
+  }
+  .portal nav a {
+    padding: 12px;
+    flex-direction: row;
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+  .access-card h1,
+  .portal h1 {
+    font-size: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .access-card {
+    max-width: 928px;
+    display: grid;
+    grid-template-columns: 45% 55%;
+    min-height: 565px;
+  }
+  .access-card.wide {
+    max-width: 1120px;
+    grid-template-columns: 35% 65%;
+  }
+  .access-body {
+    padding: 52px;
+    align-self: center;
+  }
+  .access-art {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    padding: 40px;
+    gap: 18px;
+  }
+  .access-art img {
+    display: block;
+    width: calc(100% + 68px);
+    max-width: none;
+    margin-left: -34px;
+  }
+  .access-caption {
+    display: grid;
+    gap: 10px;
+    color: white;
+  }
+  .access-caption strong {
+    font-size: 1.35rem;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .access-caption p {
+    color: #c5d9e4;
+    font-size: 0.93rem;
+    line-height: 1.6;
+  }
+  .portal {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+  }
+  .portal > header {
+    align-items: stretch;
+    padding: 34px 22px;
+    flex-direction: column;
+    justify-content: flex-start;
+    border-right: 1px solid #dbe6ef;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+  .portal > header nav {
+    flex-direction: column;
+    margin-top: 36px;
+    gap: 8px;
+  }
+  .portal nav a {
+    justify-content: start;
+    font-size: 1rem;
+    gap: 12px;
+  }
+  .portal .out {
+    margin-top: auto;
+    padding: 12px;
+  }
+  .portal main {
+    padding: 48px;
+  }
+  .portal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

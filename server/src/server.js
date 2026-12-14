@@ -3,10 +3,13 @@ import { createApp } from './app.js';
 import { createDatabase } from './config/database.js';
 import { parseEnv } from './config/env.js';
 import { log } from './utils/logger.js';
+import { setupAccess } from './modules/access/runtime.js';
 
 function start(env) {
   const db = createDatabase(env);
-  const server = createServer(createApp({ clientUrl: env.CLIENT_URL, isReady: db.isReady }));
+  const server = createServer(
+    createApp({ clientUrl: env.CLIENT_URL, isReady: db.isReady, access: setupAccess(env) }),
+  );
   let shuttingDown = false;
 
   async function shutdown() {

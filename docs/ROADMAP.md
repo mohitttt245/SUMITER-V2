@@ -1,6 +1,6 @@
 # SUMITR delivery roadmap
 
-Each phase needs explicit scope, tests and updated documentation. The references illustrate the eventual experience. They do not authorize early implementation. Phase 1 is the only current implementation scope.
+Each phase needs explicit scope, tests and updated documentation. The references illustrate the eventual experience. They do not authorize early implementation. Phase 1 is accepted. Phase 2 has an isolated implementation with outstanding live checks. Phase 3 has not started.
 
 | Phase | Scope                                       | Evidence required to progress                                                                                             |
 | ----- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |

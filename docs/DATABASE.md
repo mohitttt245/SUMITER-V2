@@ -2,19 +2,34 @@
 
 ## Current state
 
-Phase 1 opens a Mongoose connection only. There are no business models, seed records, collection creation scripts or index migrations. Automatic index and collection creation are disabled. Production, development and future integration tests must have separate targets and credentials.
+Phase 1 probes require only a Mongoose connection. Phase 2 keeps automatic index and collection creation disabled. The server explicitly checks its role and creates the access collections and declared indexes when configured. No startup seed, destructive index synchronization, production migration or commerce collection is included. Production, development and integration tests must have separate targets and credentials.
 
-| Environment | Connection policy                                                                                                                                                       |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Development | MONGODB_URI from the server process or ignored server/.env, using a dedicated development database. An empty URI leaves readiness at 503.                               |
-| Test        | Vitest ignores environment files and clears the URI. Test configuration rejects a nonblank URI and connection code refuses test runners. No MongoDB connection is used. |
-| Production  | Explicit URI required from production configuration. Use an environment-specific account and database. Never use production for local runs or tests.                    |
+| Environment | Connection policy                                                                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Development | MONGODB_URI from the server process or ignored server/.env, using a dedicated development database. An empty URI leaves readiness at 503.                           |
+| Test        | Vitest ignores environment files, clears the URI and blocks the application connector. A separate fixture owns an authenticated, loopback-only MongoDB replica set. |
+| Production  | Explicit URI required from production configuration. Use an environment-specific account and database. Never use production for local runs or tests.                |
 
-Before enabling integration tests, provision an isolated disposable target, allowlist that target explicitly, and use credentials with no production access. A database name ending in “test” alone is insufficient.
+### Implemented collections
 
-## Proposed collection map
+| Model and collection           | Scope, lifecycle and indexes                                                                                                                                                                                          |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| User · users                   | Global normalized email unique, mobile unique only when present. A partial unique bootstrap marker prevents competing initial admins. Status, password timestamp and authVersion control active sessions.             |
+| Business · businesses          | Pending owner email and mobile each have partial unique indexes. Status and descending ID support the directory. Owner, approval, staff limit and suspension details live here. revision serializes capacity changes. |
+| Membership · memberships       | Unique businessId and userId together. One owner per business through a partial unique index. User/status and business/status/ID access paths. Overrides restrict the base role.                                      |
+| AccessRequest · accessRequests | Business-independent before approval. Unique pending normalized email and unique pending mobile. Status/ID index. Stores reviewer, reason, review date and resulting business ID.                                     |
+| Invitation · invitations       | Unique token digest, business/recipient lookup and a business/purpose/revocation/consumption/expiry index for seats. Manual expiry checks preserve history and support owner resend.                                  |
+| OtpChallenge · otpChallenges   | Unique binding and partial unique authorization digest. TTL on expiresAt. Atomic attempt and consumption predicates, resend deadline, purpose, recipient digest and user or invitation binding.                       |
+| Session · sessions             | Unique family, user/revocation/expiry and business/membership/revocation indexes. TTL on absolute expiry. Application checks expiry independently.                                                                    |
+| MfaCredential · mfaCredentials | One per user. Encrypted seed, key version, enrollment status, challenge binding and last accepted time step.                                                                                                          |
+| RecoveryCode · recoveryCodes   | Unique user and keyed code digest. Atomic consumption timestamp.                                                                                                                                                      |
+| AuditLog · auditLogs           | Immutable through the application API. Business, actor and action each indexed with descending creation time. Request identifier, scope, action and target IDs, limited metadata.                                     |
 
-Names and indexes below are proposals for future phases. All business-owned documents, including derived records and history, require a businessId set by the service. Nested items inherit the enclosing owner. Standalone child documents also carry businessId. Global records have separate platform access rules.
+Platform scope is stored on User. A dealer may own multiple independent memberships. The integration fixture verifies its generated set name, selected database, host, port and one-member topology before provisioning. Its randomly generated application account has only database-specific readWrite. A database suffix alone never qualifies a target for testing.
+
+## Earlier proposals and future collection map
+
+The implemented access collections above supersede the original identity proposals below. All business-owned documents, including derived records and history, require a businessId set by the service. Nested items inherit the enclosing owner. Standalone child documents also carry businessId. Global records have separate platform access rules.
 
 | Collections                                             | Ownership and relationships                                                                                                                                                         | Proposed indexes and constraints                                                                                                                |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |

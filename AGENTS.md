@@ -18,3 +18,10 @@
 ## Before finishing
 
 Run `npm run format:check`, `npm run lint`, `npm test` and `npm run build` from the root. Review dependency changes and audit results. Do not force audit fixes. Update relevant documentation, including progress, decisions and limitations. Report actual commands and results. Distinguish mock tests from live integration and never claim untested functionality works.
+
+## Phase 2 access controls
+
+- Read `server/src/modules/access` before changing an identity flow. Keep startup scope verification ahead of collection and index provisioning. Do not enable authentication with broad Atlas grants or missing keys. Readiness only checks the Mongoose connection.
+- Guard each new access operation with the appropriate account scope, current session and centralized permission. Use the authenticated membership for dealer resource lookups. Keep actor revalidation and seat-changing transactions coordinated through the business record.
+- Keep browser session credentials in HttpOnly cookies. Require origin and CSRF checks for mutations. Never log invitation fragments, one-time authorizations, QR payloads or request data. Send mail only after the related commit.
+- Preserve the Phase 1 test guard. Database integration fixtures start a unique, authenticated loopback replica set. Never point the suite at a user-supplied URI or enable a real email transport. See [the test guide](docs/TESTING.md).

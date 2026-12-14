@@ -40,6 +40,14 @@ Design for desktop first with navigation and tables usable on narrow screens.
 
 See [business rules](BUSINESS_RULES.md) for invariants and [permissions](PERMISSIONS.md) for pending role decisions.
 
+## Phase 2 access requirements and implementation
+
+The current workflows cover dealer sign-in with an Indian mobile number and password, business applications, platform approval or direct invitations, email verification, activation and staff management. Administrators use email, password and a mandatory second factor. There is no self-registration. Account security includes session revocation, password changes, dealer recovery and administrator recovery codes.
+
+An approved request or platform invitation establishes a pending business. Only a verified, unexpired activation creates an active membership. A dealer with multiple memberships chooses among their own active workspaces. The profile and staff API derives its scope from the current session. All owner and staff access remains subject to business suspension.
+
+Both interfaces are mobile-first for Phase 2. The protected homes contain only account and access navigation. Other pilot functionality described above is future work. [Progress](PROGRESS.md) separates disposable-database verification from live release checks.
+
 ## Phase 1 boundary and evidence
 
 Phase 1 includes the repository, public service checks, responsive layout shells, tooling, tests and documentation. It creates no business records and provides no accounts, commerce workflows, delivery or deployment. The acceptance record is in [progress](PROGRESS.md).

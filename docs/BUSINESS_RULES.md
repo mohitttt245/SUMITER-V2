@@ -1,12 +1,19 @@
 # SUMITR business rules
 
-These are requirements for future features. Phase 1 has no commerce or identity endpoints.
+Access controls below apply to Phase 2. Commerce remains future work.
 
 ## Access and ownership
 
 A dealer works inside one authenticated business membership at a time. Each owned record includes businessId. The API must reject cross-business references even when the caller knows the exact record ID. This includes queries, staff lists, reports, PDFs and queued actions. Platform permissions are separate from business capabilities.
 
 An approved request or a direct invitation starts activation. Only a valid, unexpired, unused invitation and successful OTP verification allow the recipient to set a password. Administrators never see passwords. Suspension revokes active access while keeping quotations, financial records and audit history intact.
+
+### Implemented approval and seat policy
+
+- A pending application never provisions an account. Each normalized email and each mobile number can have one pending application. Reviewers can reject with a reason, approve once or directly invite an owner. Approval, invitation and the corresponding audit records share a transaction. An owner invitation expires after 48 hours by default. Resending replaces the secret. Revocation archives the pending business. No ownership transfer or last-owner removal is available.
+- Email verification does not verify the mobile number. An existing identity must match both contacts, prove ownership of the invitation and sign in to consent. A verified email alone never attaches another business. Optional GSTIN validation checks the format only.
+- The default limit is five staff members, excluding the owner. Each active manager or sales staff membership and each valid pending staff invitation consumes one seat. Revoked or expired invitations and suspended memberships consume none. Activation exchanges a reserved seat for an active membership. A lower limit preserves existing staff and their outstanding reservations. Block additional invitations and reactivations while capacity is exhausted.
+- Seat-changing operations take a transaction write on the business before calculating occupancy. A concurrent change retries against fresh counts. Staff suspension revokes that membership's sessions. Business suspension revokes all sessions in its scope, rejects activation and prevents new sign-ins there. Reactivation never restores revoked sessions. Global identity suspension is reserved for the Super Admin.
 
 ## Prices and customer quotations
 

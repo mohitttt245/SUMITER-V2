@@ -14,9 +14,15 @@ function BackLink() {
 export function Login() {
   return (
     <EmptyState icon={KeyRound} title="Sign in">
-      <p>Sign-in is unavailable in this preview. Access will be by invitation only.</p>
+      <p>Choose your workspace to continue.</p>
+      <Link className="primary" to="/login/dealer">
+        Dealer sign in
+      </Link>
+      <Link className="secondary w-full" to="/login/admin">
+        Admin sign in
+      </Link>
       <Link className="block font-semibold text-action underline" to="/request-access">
-        How to request access
+        Request business access
       </Link>
       <BackLink />
     </EmptyState>
@@ -27,9 +33,12 @@ export function RequestAccess() {
   return (
     <EmptyState icon={Mail} title="Request access">
       <p>
-        Access requests are currently closed. After approval or a direct invitation, you’ll verify a
-        one-time code and set your own password.
+        After approval or a direct invitation, you’ll verify a one-time code and set your own
+        password.
       </p>
+      <Link className="primary" to="/request-access/new">
+        Start request
+      </Link>
       <BackLink />
     </EmptyState>
   );

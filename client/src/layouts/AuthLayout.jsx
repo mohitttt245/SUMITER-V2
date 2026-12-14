@@ -39,16 +39,15 @@ export function AuthLayout() {
       {help && (
         <Modal title="About SUMITR" onClose={() => setHelp(false)}>
           <p className="leading-relaxed text-slate-600">
-            SUMITR connects independent dealers with SUMITR Enterprises. This foundation release
-            shows service availability and public layout previews. Sign-in and access requests are
-            unavailable.
+            SUMITR connects independent dealers with SUMITR Enterprises. Business owners can request
+            access. Invited staff can activate their accounts by email.
           </p>
           <Link
             className="mt-5 inline-block font-semibold text-action underline"
             to="/request-access"
             onClick={() => setHelp(false)}
           >
-            How access will work
+            Request business access
           </Link>
         </Modal>
       )}

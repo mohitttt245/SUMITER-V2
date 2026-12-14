@@ -27,9 +27,17 @@ Recorded 12 December 2026 for the 200-business pilot. Confirmed requirements com
 
 Use explicit capability checks, separate platform and business memberships, scoped support grants and field allowlists. Keep price history separate from quote snapshots and inventory movements separate from dealer purchase history. Use transactions, idempotency keys and persistent delivery jobs for dependent writes. See [database design](DATABASE.md) and [permission proposals](PERMISSIONS.md).
 
+## Phase 2 decisions and proposed defaults — 13 December 2026
+
+- The latest start instruction authorizes implementation with an isolated replica set. Keep the live access module and bootstrap closed to the overprivileged Atlas account. Foundation status still measures connectivity. Production requires explicit secrets and HTTPS. The account role must be exactly readWrite for the selected database.
+- Owners and permitted platform reviewers use the [permission matrix](PERMISSIONS.md). Multi-business dealers sign in by mobile. Select the first active membership by creation ID unless the user explicitly selects another owned membership. Platform identities use email and mandatory MFA. Neither identity type can become the other through an invitation.
+- Proposed defaults are five staff seats excluding the owner, 48-hour invitations, five-minute email codes, five verification attempts, 60 seconds between sends, 15-minute single-use grants and five-minute MFA challenges. Reducing capacity honors existing reservations. Owner transfer is deferred to a separately authorized workflow.
+- Access and rotating refresh lifetimes default to 15 minutes and seven days. Reuse terminates that session family. Bcrypt cost defaults to 12. TOTP allows one adjacent 30-second step and rejects replay. Each enrollment issues ten single-use recovery codes. Resetting an authenticator requires full MFA access, password re-entry and another unused recovery code. There is no email-only administrator recovery or public admin signup.
+- The application sends mail after commit and reports invitation delivery failure. An operator can resend an owner invitation. For failed staff delivery, revoke and invite again. Review durable delivery, key rotation and recovery after total factor loss before a production rollout.
+
 ## Open decisions by milestone
 
-1. **Before Phase 2** — Approvers, invite lifetime, OTP channel, retry and expiry limits, password recovery, platform MFA, session revocation, initial administrator provisioning, business switching, duplicate identity handling and membership seats.
+1. **Before Phase 2 acceptance** — Confirm the restricted development account, rotate the previously misplaced password if needed and verify live email, physical authenticator enrollment and operator bootstrap on an approved deployment.
 2. **Before catalogue and stock** — SKU uniqueness policy, effective-date boundaries, supplier freshness, stock reservation expiry, oversell handling, cancellation, returns and split fulfilment.
 3. **Before pricing and billing** — Allowed discounts and overrides, margin warnings, fractional quantities, rounding stage, quote validity and revision policy, tax eligibility, invoice numbering, credit notes and the definition of realized profit. Obtain business and qualified tax review where needed.
 4. **Before reporting and messaging** — Confirm KPI denominators, active-business event definitions, missing-cost treatment in totals, support access, audit retention, export controls, consent evidence, template ownership, shared-sender reply routing and retry limits.

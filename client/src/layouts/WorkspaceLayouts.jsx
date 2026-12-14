@@ -86,10 +86,10 @@ export function WorkspacePreview() {
   const { title, icon } = useContext(WorkspaceContext);
   return (
     <EmptyState icon={icon} title={title}>
-      <p>
-        This public layout preview contains no business data. Sign-in and permissions are
-        unavailable.
-      </p>
+      <p>This public layout preview contains no business data. Sign in to open your workspace.</p>
+      <Link className="primary" to={title === 'Admin console' ? '/admin/home' : '/app/home'}>
+        Open workspace
+      </Link>
       <Link className="inline-block font-semibold text-action underline" to="/">
         Back to system status
       </Link>

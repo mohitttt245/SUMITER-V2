@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 356" fill="none" stroke-linejoin="round">
+<defs>
+<pattern id="floor" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 32 0l32 16-32 16z" stroke="#5eead4" opacity=".13"/></pattern>
+<radialGradient id="glow"><stop stop-color="#0d9488" stop-opacity=".5"/><stop offset="1" stop-color="#0d9488" stop-opacity="0"/></radialGradient>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e1f8f7"/><stop offset="1" stop-color="#8ed7d1"/></linearGradient>
+<linearGradient id="window" x2=".9" y2="1"><stop stop-color="#22637a"/><stop offset="1" stop-color="#102e48"/></linearGradient>
+<linearGradient id="roof" x2="1" y2="1"><stop stop-color="#57e3d3"/><stop offset="1" stop-color="#139387"/></linearGradient>
+<g id="box"><path d="M0 0 21-11 42 0 21 11Z" fill="#ffe5af"/><path d="M0 0v24l21 11V11Z" fill="#f7c781"/><path d="M21 11v24l21-11V0Z" fill="#c98952"/><path d="M9-5 31 6v8l4-2V4L14-7Z" fill="#fff2d2"/><path d="m4 15 6 3" stroke="#af7347" stroke-width="2"/></g>
+<g id="tree"><path d="M0 0v-40" stroke="#68c2b6" stroke-width="5"/><path d="M0-16Q-25-19-12-54Q0-88 12-54Q25-19 0-16" fill="#14b8a6"/><path d="M0-16Q25-19 12-54Q9-62 6-65Q12-38 0-16" fill="#087572"/></g>
+<g id="shade"><path d="M0 0 16 8 0 37-16 29Z" fill="#26c5b4"/><path d="M-16 29 0 37v5q-8 6-16-8Z" fill="#0d9488"/><path d="M16 8 32 16 16 45 0 37Z" fill="#f4fcfc"/><path d="M0 37 16 45v5Q8 56 0 42Z" fill="#bceeea"/></g>
+</defs>
+<ellipse cx="220" cy="180" rx="220" ry="176" fill="url(#glow)"/>
+<path d="M0 90 220 0l220 90v166l-220 100L0 248Z" fill="url(#floor)"/>
+<path d="M0 226 78 187 99 198M440 117l-77 38-67-33M360 310l-66-32" stroke="#2dd4bf" stroke-dasharray="5 5"/>
+<path d="m39 217 171-86 188 94v12L227 323 39 229Z" fill="#0a464e"/>
+<path d="m39 217 171-86 188 94-171 86Z" fill="#226071" stroke="#65dfd1" stroke-width="1.5"/>
+<path d="m103 115 128 64v99l-128-64Z" fill="url(#wall)"/>
+<path d="m231 179 108-54v99l-108 54Z" fill="#52a09f"/>
+<path d="m96 103 116-58 134 67-116 58Z" fill="url(#roof)" stroke="#a2f1e6" stroke-width="2"/>
+<path d="m96 103 134 67v17L96 120Z" fill="#116a70"/>
+<path d="m230 170 116-58v17l-116 58Z" fill="#095464"/>
+<path d="m117 103 95-47 112 56-94 48Z" fill="#1a827e" stroke="#59d4c5"/>
+<path d="m115 156 55 28v52l-55-27Zm66 33 37 19v63l-37-19Z" fill="url(#window)" stroke="#fcffff" stroke-width="3"/>
+<path d="M142 170v52m56-22v60M115 174l55 28" stroke="#83cfc8" stroke-width="2"/><path d="M205 229v9" stroke="white" stroke-width="3"/>
+<path d="m248 189 76-38v51l-76 38Z" fill="url(#window)" stroke="#87dbd3" stroke-width="3"/><path d="M273 176v51m26-63v51" stroke="#87dbd3" stroke-width="2"/>
+<use href="#shade" x="103" y="121"/><use href="#shade" x="135" y="137"/><use href="#shade" x="167" y="153"/><use href="#shade" x="199" y="169"/>
+<use href="#tree" x="82" y="219"/><use href="#tree" x="359" y="223"/>
+<use href="#box" x="272" y="242"/><use href="#box" x="317" y="220"/><use href="#box" x="272" y="217"/>
+<g transform="translate(218 78)"><path d="M0 36C-13 17-32 1-32-18a32 32 0 0 1 64 0C32 1 13 17 0 36" fill="#0b253c" stroke="#5eead4" stroke-width="3"/><path d="m-13-17 9 9 17-19" stroke="#69f2d9" stroke-width="5" stroke-linecap="round"/></g>
+</svg>
